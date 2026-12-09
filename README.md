@@ -66,6 +66,13 @@ These states allow the system to distinguish between cars entering, cars exiting
 
 ## Simulation Results
 
+(Screenshot 2026-12-08 202443.png) (Screenshot 2026-12-08 202503.png)
+(Screenshot 2026-12-08 202940.png) (Screenshot 2026-12-08 203000.png)
+(Screenshot 2026-12-08 203257.png) (Screenshot 2026-12-08 203311.png)
+(Screenshot 2026-12-08 203611.png) (Screenshot 2026-12-08 203627.png)
+(Screenshot 2026-12-08 203940.png) (Screenshot 2026-12-08 203956.png)
+(Screenshot 2026-12-08 204319.png) (Screenshot 2026-12-08 204332.png)
+
 ### Parking FSM Testbench
 
 Verifies valid entering and exiting sequences, pedestrian detection, invalid sequences, and single-clock-cycle output pulses.
