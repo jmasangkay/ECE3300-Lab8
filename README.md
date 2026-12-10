@@ -49,7 +49,7 @@ The current parking lot occupancy is displayed on the three rightmost digits of 
 
 ## FSM State Diagram
 
-![FSM State Diagram](Images/fsm_state_diagram.png)
+![FSM State Diagram]([Images/fsm_state_diagram.png](https://github.com/jmasangkay/ECE3300-Lab8/blob/main/images/Lab%208%20-%20Diagram%202.png))
 
 The FSM consists of eight states:
 
