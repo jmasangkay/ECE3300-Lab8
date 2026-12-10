@@ -66,54 +66,85 @@ These states allow the system to distinguish between cars entering, cars exiting
 
 ## Simulation Results
 
-(Screenshot 2026-12-08 202443.png) (Screenshot 2026-12-08 202503.png)
-(Screenshot 2026-12-08 202940.png) (Screenshot 2026-12-08 203000.png)
-(Screenshot 2026-12-08 203257.png) (Screenshot 2026-12-08 203311.png)
-(Screenshot 2026-12-08 203611.png) (Screenshot 2026-12-08 203627.png)
-(Screenshot 2026-12-08 203940.png) (Screenshot 2026-12-08 203956.png)
-(Screenshot 2026-12-08 204319.png) (Screenshot 2026-12-08 204332.png)
+### 1. Parking FSM Testbench
 
-### Parking FSM Testbench
+**File:** parking_fsm_tb.v
 
-Verifies valid entering and exiting sequences, pedestrian detection, invalid sequences, and single-clock-cycle output pulses.
+Verifies valid entering and exiting sequences, pedestrian detection, invalid sequences, incomplete sequences, and single-clock-cycle output pulses.
 
-![Parking FSM Testbench](Images/parking_fsm_tb.png)
+![Parking FSM Simulation 1](images/Simulation_Lab%208/Screenshot%202026-12-08%20202443.png)
 
-### Occupancy Counter Testbench
+![Parking FSM Simulation 2](images/Simulation_Lab%208/Screenshot%202026-12-08%20202503.png)
+
+### 2. Occupancy Counter Testbench
+
+**File:** occupancy_counter_tb.v
 
 Verifies incrementing, decrementing, resetting, overflow protection, and underflow protection.
 
-![Occupancy Counter Testbench](Images/occupancy_counter_tb.png)
+![Occupancy Counter Simulation 1](images/Simulation_Lab%208/Screenshot%202026-12-08%20202940.png)
 
-### Parking System Testbench
+![Occupancy Counter Simulation 2](images/Simulation_Lab%208/Screenshot%202026-12-08%20203000.png)
 
-Verifies the integration of the FSM and occupancy counter.
+### 3. Parking System Testbench
 
-![Parking System Testbench](Images/parking_system_tb.png)
+**File:** parking_system_tb.v
 
-### Debouncer Testbench
+Verifies the integration of the finite state machine and occupancy counter. The counter increases or decreases only after a valid sensor sequence is detected.
 
-Verifies that unwanted pushbutton transitions are filtered out.
+![Parking System Simulation 1](images/Simulation_Lab%208/Screenshot%202026-12-08%20203257.png)
 
-![Debouncer Testbench](Images/debouncer_tb.png)
+![Parking System Simulation 2](images/Simulation_Lab%208/Screenshot%202026-12-08%20203311.png)
 
-### Seven-Segment Display Testbench
+### 4. Debouncer Testbench
 
-Verifies decimal conversion, digit selection, and seven-segment display outputs.
+**File:** debouncer_tb.v
 
-![Seven Segment Testbench](Images/seven_segment_tb.png)
+Verifies that unwanted pushbutton transitions are filtered out and that stable button presses and releases are detected correctly.
 
-### Top-Level Testbench
+![Debouncer Simulation 1](images/Simulation_Lab%208/Screenshot%202026-12-08%20203611.png)
 
-Verifies the operation of the complete parking lot occupancy system.
+![Debouncer Simulation 2](images/Simulation_Lab%208/Screenshot%202026-12-08%20203627.png)
 
-![Top Level Testbench](Images/top_parking_tb.png)
+### 5. Seven-Segment Display Testbench
+
+**File:** seven_segment_tb.v
+
+Verifies decimal conversion, digit selection, display multiplexing, and seven-segment display outputs.
+
+![Seven Segment Simulation 1](images/Simulation_Lab%208/Screenshot%202026-12-08%20203940.png)
+
+![Seven Segment Simulation 2](images/Simulation_Lab%208/Screenshot%202026-12-08%20203956.png)
+
+### 6. Top-Level Testbench
+
+**File:** top_parking_tb.v
+
+Verifies the operation of the complete parking lot occupancy system, including the debouncers, finite state machine, occupancy counter, and seven-segment display.
+
+![Top Level Simulation 1](images/Simulation_Lab%208/Screenshot%202026-12-08%20204319.png)
+
+![Top Level Simulation 2](images/Simulation_Lab%208/Screenshot%202026-12-08%20204332.png)
 
 ## FPGA Implementation
 
 The complete system was synthesized, implemented, and programmed onto the Nexys A7-100T FPGA board using the modified XDC constraints file.
 
 The left and right pushbuttons were used to simulate sensor activity, while the center button was used to reset the occupancy counter.
+
+### XDC Constraints
+
+The Nexys-A7-100T-Master.xdc file was modified to connect the following components to the top-level Verilog module:
+
+- 100 MHz system clock
+- Left pushbutton
+- Right pushbutton
+- Center pushbutton
+- Seven-segment display segments
+- Eight display anodes
+- Decimal point
+
+All unused switches, LEDs, and other board components were left disabled in the constraints file.
 
 ## Physical Board Testing
 
@@ -122,8 +153,8 @@ The left and right pushbuttons were used to simulate sensor activity, while the 
 | Initial Reset | 000 | Passed |
 | Car Entering | 000 → 001 | Passed |
 | Car Exiting | 001 → 000 | Passed |
-| Left Sensor Pedestrian | No change | Passed |
-| Right Sensor Pedestrian | No change | Passed |
+| Left Sensor Pedestrian | Remains at 001 | Passed |
+| Right Sensor Pedestrian | Remains at 001 | Passed |
 | Multiple Cars Entering | 001 → 002 → 003 | Passed |
 | Multiple Cars Exiting | 003 → 002 → 001 → 000 | Passed |
 | Underflow Protection | Remains at 000 | Passed |
@@ -133,12 +164,14 @@ All nine physical FPGA board tests passed successfully.
 
 ## FPGA Demonstration Video
 
+The following video demonstrates the parking lot occupancy counter operating on the Nexys A7-100T FPGA board.
+
 [Click here to watch the Lab 8 FPGA demonstration on Google Drive](https://drive.google.com/file/d/1eQO5_CFkktKKALfGr4kUnnUDZevQrtvH/view?usp=drivesdk)
 
 ## Conclusion
 
-In this lab, I successfully designed and implemented a parking lot occupancy counter using Verilog and the Nexys A7-100T FPGA board. The finite state machine correctly detected cars entering and exiting the parking lot while ignoring pedestrian activity and invalid sequences.
+In this lab, I successfully designed and implemented a parking lot occupancy counter using Verilog and the Nexys A7-100T FPGA board. The finite state machine correctly detected cars entering and exiting while ignoring pedestrian activity and invalid sensor sequences.
 
-The occupancy counter maintained the total number of cars, and the seven-segment display successfully displayed the current occupancy. The debouncers ensured reliable pushbutton operation.
+The occupancy counter maintained the total number of cars, and the seven-segment display successfully displayed the current occupancy. The debouncers ensured reliable pushbutton operation by filtering unwanted transitions.
 
-Through this lab, I gained a better understanding of finite state machines, sequential logic, up/down counters, debouncing, display multiplexing, and FPGA system integration. All nine physical board tests passed successfully.
+Through this lab, I gained a better understanding of finite state machines, sequential logic, up/down counters, debouncing, display multiplexing, and FPGA system integration. All nine physical board tests passed successfully.****
